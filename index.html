@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adultocentrismo y salud mental juvenil | Sebastián López Moreno · Grupo 407</title>
+  <meta name="description" content="Proyecto de investigación sobre adultocentrismo y salud mental juvenil: silencio emocional, estigma y relaciones intergeneracionales. Sebastián López Moreno, Grupo 407, UABC." />
+  <meta name="theme-color" content="#143638" />
+
+  <!-- Imagen para compartir en redes (ajusta la URL si cambia tu dominio) -->
+  <meta property="og:image" content="https://adultocentrism-youth-health.netlify.app/.netlify/og-image/9e6778d9eada121600a59c46161bbbfb.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+/* =========================================================
+   Adultocentrismo y salud mental juvenil
+   Hoja de estilos principal
+   Índice:
+     0. Variables y base
+     1. Navegación
+     2. Elementos comunes
+     3. Portada
+     4. Presentación
+     5. Formulario
+     6. Organizadores
+     7. Mapa interactivo
+     8. Juego
+     9. Bibliografía
+    10. Conclusiones
+    11. Pie de página y botón "arriba"
+   ========================================================= */
+
+/* ---------- 0. Variables y base ---------- */
+:root {
+  --cream: #FAF7F2;
+  --cream-deep: #F2ECE2;
+  --petrol: #143638;
+  --petrol-soft: #2A5254;
+  --terracotta: #C85A32;
+  --terracotta-dark: #A8461F;
+  --gold: #E8AE58;
+  --gold-soft: #F6E2BF;
+  --white: #FFFFFF;
+  --ink: #26302F;
+  --muted: #5E6A68;
+  --line: #E6DED2;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 1px 2px rgba(20, 54, 56, .05), 0 8px 28px rgba(20, 54, 56, .07);
+  --shadow-lg: 0 2px 4px rgba(20, 54, 56, .06), 0 22px 50px rgba(20, 54, 56, .12);
+  --nav-h: 68px;
+  --max: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+body {
+  margin: 0;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--terracotta-dark); }
+h1, h2, h3, h4 { color: var(--petrol); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -0.02em; }
+p { margin: 0 0 1em; }
+.container { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--petrol); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 2000; }
+.skip:focus { left: 12px; }
+
+/* ---------- 1. Navegación ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; height: var(--nav-h); z-index: 1000;
+  background: rgba(250, 247, 242, .86);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s, box-shadow .3s;
+}
+.nav.scrolled { border-color: var(--line); box-shadow: 0 6px 24px rgba(20, 54, 56, .06); }
+.nav .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--petrol); font-weight: 800; font-size: .98rem; letter-spacing: -0.01em; white-space: nowrap; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--petrol); display: grid; place-items: center; color: var(--gold); font-size: .85rem; font-weight: 800; }
+.nav-links { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+  display: block; padding: 8px 11px; border-radius: 999px; text-decoration: none;
+  color: var(--petrol); font-size: .87rem; font-weight: 600; transition: background .2s, color .2s;
+}
+.nav-links a:hover { background: var(--cream-deep); }
+.nav-links a.active { background: var(--petrol); color: #fff; }
+.nav-links a.nav-map { color: var(--terracotta-dark); }
+.nav-links a.nav-map.active { background: var(--terracotta); color: #fff; }
+.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); background: var(--white); border-radius: 12px; cursor: pointer; align-items: center; justify-content: center; }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { content: ""; display: block; width: 18px; height: 2px; background: var(--petrol); border-radius: 2px; position: relative; transition: transform .25s, background .25s; }
+.menu-btn span::before { position: absolute; top: -6px; }
+.menu-btn span::after { position: absolute; top: 6px; }
+.menu-btn[aria-expanded="true"] span { background: transparent; }
+.menu-btn[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 1180px) {
+  .menu-btn { display: inline-flex; }
+  .nav-links {
+    position: fixed; top: var(--nav-h); left: 0; right: 0; flex-direction: column; gap: 4px;
+    background: var(--cream); padding: 14px 20px 22px; border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 30px rgba(20, 54, 56, .1);
+    transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+  }
+  .nav-links.open { transform: none; opacity: 1; pointer-events: auto; }
+  .nav-links a { padding: 12px 14px; font-size: 1rem; border-radius: 12px; }
+}
+
+/* ---------- 2. Elementos comunes ---------- */
+section { padding: 96px 0; position: relative; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 14px;
+}
+.eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--gold); border-radius: 2px; }
+.section-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; max-width: 22ch; }
+.lead { font-size: 1.12rem; color: var(--muted); max-width: 64ch; }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px;
+  font-weight: 700; font-size: .95rem; text-decoration: none; cursor: pointer; border: 2px solid transparent;
+  transition: transform .2s, box-shadow .2s, background .2s, color .2s; font-family: inherit; line-height: 1.2;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--terracotta); color: #fff; box-shadow: 0 8px 20px rgba(200, 90, 50, .28); }
+.btn-primary:hover { background: var(--terracotta-dark); }
+.btn-dark { background: var(--petrol); color: #fff; }
+.btn-dark:hover { background: var(--petrol-soft); }
+.btn-outline { background: transparent; color: var(--petrol); border-color: var(--petrol); }
+.btn-outline:hover { background: var(--petrol); color: #fff; }
+.btn-gold { background: var(--gold); color: var(--petrol); }
+.btn-gold:hover { background: #F0BE70; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--gold-soft); color: var(--petrol); }
+.bg-alt { background: var(--white); border-block: 1px solid var(--line); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Animaciones de scroll */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal.d1 { transition-delay: .08s; } .reveal.d2 { transition-delay: .16s; } .reveal.d3 { transition-delay: .24s; } .reveal.d4 { transition-delay: .32s; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .bar-fill { transition: none !important; }
+}
+
+/* ---------- 3. Portada ---------- */
+.hero { padding: calc(var(--nav-h) + 64px) 0 88px; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; width: 620px; height: 620px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 174, 88, .22), transparent 68%); right: -160px; top: -120px; pointer-events: none;
+}
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); font-weight: 800; letter-spacing: -0.035em; margin-bottom: .35em; }
+.hero h1 em { font-style: normal; color: var(--terracotta); }
+.hero-sub { font-size: clamp(1.08rem, 1.8vw, 1.3rem); font-weight: 600; color: var(--petrol-soft); margin-bottom: 1.1em; }
+.hero-intro { color: var(--muted); max-width: 56ch; }
+.author-card { display: flex; flex-wrap: wrap; gap: 18px 28px; padding: 18px 22px; margin: 28px 0 30px; }
+.author-card div { min-width: 120px; }
+.author-card small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--terracotta); }
+.author-card strong { color: var(--petrol); font-size: .98rem; }
+.hero-figure { position: relative; margin: 0; }
+.hero-figure img { border-radius: 26px; box-shadow: var(--shadow-lg); width: 100%; aspect-ratio: 16 / 10.5; object-fit: cover; }
+.hero-figure::after { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--gold); border-radius: 26px; z-index: -1; }
+.hero-stat {
+  position: absolute; left: -26px; bottom: 28px; background: var(--white); border-radius: 16px; padding: 14px 18px;
+  box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 14px; max-width: 270px;
+}
+.hero-stat b { font-size: 2rem; color: var(--terracotta); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.hero-stat span { font-size: .82rem; color: var(--muted); line-height: 1.35; }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+  .hero-stat { left: 12px; bottom: -22px; }
+  .hero-figure::after { inset: 12px -10px -10px 12px; }
+}
+
+/* ---------- 4. Presentación ---------- */
+.ejes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 44px; }
+.eje { padding: 28px; position: relative; overflow: hidden; }
+.eje-num { font-size: .78rem; font-weight: 800; color: var(--terracotta); letter-spacing: .1em; }
+.eje h3 { font-size: 1.28rem; margin-top: 6px; }
+.eje p { color: var(--muted); font-size: .98rem; }
+.eje p:last-child { margin-bottom: 0; }
+.eje ul { margin: 0; padding-left: 1.1em; color: var(--muted); font-size: .96rem; }
+.eje ul li { margin-bottom: 4px; }
+.eje-oms { background: var(--petrol); border-color: var(--petrol); color: #E6EFEE; }
+.eje-oms h3 { color: #fff; }
+.eje-oms p { color: #C7D7D6; }
+.eje-oms .eje-num { color: var(--gold); }
+.big-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 16px; }
+.big-stats div { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 14px; }
+.big-stats b { display: block; font-size: 1.75rem; color: var(--gold); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.big-stats span { font-size: .8rem; color: #C7D7D6; line-height: 1.35; display: block; margin-top: 4px; }
+.quote { font-size: 1.02rem; border-left: 3px solid var(--gold); padding: 4px 0 4px 16px; color: var(--petrol); font-weight: 600; margin: 14px 0 0; }
+
+.cycle { margin-top: 56px; }
+.cycle h3 { font-size: 1.35rem; }
+.cycle-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 18px; counter-reset: step; }
+.cycle-step { padding: 22px; position: relative; }
+.cycle-step b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gold-soft); color: var(--petrol); font-weight: 800; margin-bottom: 12px; }
+.cycle-step h4 { font-size: 1.02rem; margin-bottom: 6px; }
+.cycle-step p { font-size: .92rem; color: var(--muted); margin: 0; }
+.cycle-step:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--terracotta); font-weight: 800; font-size: 1.1rem; z-index: 2; }
+
+.table-wrap { margin-top: 56px; overflow-x: auto; }
+table.ambitos { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 680px; font-size: .95rem; }
+.ambitos th { background: var(--petrol); color: #fff; text-align: left; padding: 14px 16px; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; }
+.ambitos th:first-child { border-top-left-radius: var(--radius-sm); }
+.ambitos th:last-child { border-top-right-radius: var(--radius-sm); }
+.ambitos td { padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--white); vertical-align: top; }
+.ambitos tr:last-child td:first-child { border-bottom-left-radius: var(--radius-sm); }
+.ambitos tr:last-child td:last-child { border-bottom-right-radius: var(--radius-sm); }
+.ambitos td:first-child { font-weight: 700; color: var(--petrol); }
+.ambitos td:last-child { color: #2F6B4F; font-weight: 600; }
+.table-caption { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+
+.docs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 56px; }
+.doc { padding: 26px; display: flex; gap: 20px; align-items: flex-start; }
+.doc-icon { flex: none; width: 58px; height: 68px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: .82rem; letter-spacing: .04em; position: relative; }
+.doc-icon::after { content: ""; position: absolute; top: 0; right: 0; width: 16px; height: 16px; background: rgba(255,255,255,.35); border-bottom-left-radius: 8px; }
+.doc-icon.ppt { background: var(--terracotta); }
+.doc-icon.doc { background: var(--petrol); }
+.doc-icon.xls { background: #2F6B4F; }
+.doc h3 { font-size: 1.12rem; margin-bottom: 4px; }
+.doc p { color: var(--muted); font-size: .92rem; margin-bottom: 14px; }
+.doc .btn { padding: 10px 16px; font-size: .86rem; }
+.doc .btn-row { gap: 8px; }
+
+@media (max-width: 900px) {
+  .ejes, .docs { grid-template-columns: 1fr; }
+  .cycle-steps { grid-template-columns: 1fr 1fr; }
+  .cycle-step:not(:last-child)::after { display: none; }
+}
+@media (max-width: 560px) {
+  section { padding: 72px 0; }
+  .cycle-steps, .big-stats { grid-template-columns: 1fr; }
+  .doc { flex-direction: column; }
+}
+
+/* ---------- 5. Formulario ---------- */
+.survey-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
+.form-cta {
+  padding: 28px; background: linear-gradient(140deg, var(--terracotta), #B44C26); color: #fff; border: none; border-radius: var(--radius);
+  box-shadow: 0 18px 40px rgba(200, 90, 50, .28);
+}
+.form-cta h3 { color: #fff; font-size: 1.25rem; }
+.form-cta p { color: #FBE3D8; font-size: .95rem; }
+.form-cta .btn { background: #fff; color: var(--terracotta-dark); }
+.form-cta .btn:hover { background: var(--cream); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 44px 0 22px; }
+.kpi { padding: 22px; }
+.kpi small { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); }
+.kpi b { display: block; font-size: 2.2rem; color: var(--petrol); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-top: 4px; }
+.kpi b span { font-size: 1rem; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+.kpi.hl b { color: var(--terracotta); }
+.charts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.chart { padding: 26px; }
+.chart h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.chart .q { font-size: .84rem; color: var(--muted); margin-bottom: 18px; }
+.bar { margin-bottom: 14px; }
+.bar:last-child { margin-bottom: 0; }
+.bar-label { display: flex; justify-content: space-between; gap: 12px; font-size: .9rem; margin-bottom: 6px; }
+.bar-label span:first-child { color: var(--ink); }
+.bar-label span:last-child { font-weight: 700; color: var(--petrol); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar-track { height: 12px; border-radius: 999px; background: var(--cream-deep); overflow: hidden; }
+.bar-fill { height: 100%; width: 0; border-radius: 999px; background: var(--petrol-soft); transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
+.bar.top .bar-fill { background: var(--terracotta); }
+.bar.top .bar-label span:last-child { color: var(--terracotta-dark); }
+.chart-note { font-size: .82rem; color: var(--muted); margin: 16px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); }
+.findings { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; margin-top: 22px; }
+.findings .card { padding: 28px; }
+.findings h3 { font-size: 1.15rem; }
+.findings ul { margin: 0; padding: 0; list-style: none; }
+.findings li { padding: 10px 0 10px 30px; position: relative; font-size: .96rem; border-bottom: 1px solid var(--line); }
+.findings li:last-child { border-bottom: none; }
+.findings li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+.survey-concl { background: var(--gold-soft) !important; border-color: #EBCF9C !important; }
+.survey-concl p { font-size: .96rem; }
+@media (max-width: 900px) {
+  .survey-head, .charts, .findings { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- 6. Organizadores ---------- */
+.gallery-title { margin-top: 56px; font-size: 1.35rem; }
+.gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: 28px; }
+.g-item { overflow: hidden; padding: 0; cursor: zoom-in; text-align: left; font: inherit; color: inherit; display: flex; flex-direction: column; }
+.g-item:hover img { transform: scale(1.035); }
+.g-media { overflow: hidden; background: var(--cream-deep); }
+.g-item img { width: 100%; height: 260px; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.g-item.contain img { object-fit: contain; background: #fff; padding: 10px; }
+.g-item img.pos-top { object-position: center 30%; }
+.g-cap { padding: 16px 18px 18px; }
+.g-cap strong { display: block; color: var(--petrol); font-size: .98rem; }
+.g-cap span { font-size: .85rem; color: var(--muted); }
+.g-a { grid-column: span 7; } .g-b { grid-column: span 5; } .g-c { grid-column: span 5; } .g-d { grid-column: span 7; }
+@media (max-width: 860px) { .g-a, .g-b, .g-c, .g-d { grid-column: span 12; } }
+
+.lightbox { position: fixed; inset: 0; background: rgba(12, 30, 31, .9); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 24px; flex-direction: column; gap: 14px; }
+.lightbox.open { display: flex; }
+.lightbox img { max-height: 80vh; max-width: min(1100px, 100%); border-radius: 14px; background: #fff; }
+.lightbox p { color: #E6EFEE; margin: 0; text-align: center; font-size: .95rem; }
+.lightbox button { position: absolute; top: 18px; right: 18px; width: 46px; height: 46px; border-radius: 50%; border: none; background: #fff; color: var(--petrol); font-size: 1.4rem; cursor: pointer; }
+
+/* ---------- 7. Mapa conceptual interactivo ---------- */
+.map-section { background: var(--petrol); color: #E6EFEE; padding: 104px 0; overflow: hidden; }
+.map-section::before { content: ""; position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(232, 174, 88, .16), transparent 65%); left: -220px; top: -260px; pointer-events: none; }
+.map-section .section-title { color: #fff; }
+.map-section .lead { color: #BFD1CF; }
+.map-section .eyebrow { color: var(--gold); }
+.map-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--terracotta); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 18px; }
+.map-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.8s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); } 70% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+
+.ccm { margin-top: 40px; padding: 34px; border-radius: 22px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 60px rgba(0,0,0,.25); }
+.ccm-top { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 22px; }
+.ccm-top h3 { color: #fff; font-size: 1.3rem; margin-bottom: 2px; }
+.ccm-top p { color: #BFD1CF; font-size: .92rem; margin: 0; }
+.ccm .btn-outline { color: #fff; border-color: rgba(255,255,255,.6); }
+.ccm .btn-outline:hover { background: #fff; color: var(--petrol); }
+
+.ccm-progress { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 14px 18px; margin-bottom: 30px; }
+.ccm-count { font-weight: 800; color: var(--gold); font-size: 1.15rem; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ccm-bar { flex: 1 1 200px; height: 10px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; }
+.ccm-bar-fill { height: 100%; width: 0; border-radius: 999px; background: var(--gold); transition: width .6s cubic-bezier(.2,.7,.2,1); }
+.ccm-reset { border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; transition: background .2s; }
+.ccm-reset:hover { background: rgba(255,255,255,.14); }
+.ccm-done { display: none; width: 100%; margin: 0; font-size: .92rem; color: var(--gold-soft); font-weight: 600; }
+.ccm-done.show { display: block; }
+
+.ccm-root { display: flex; flex-direction: column; align-items: center; }
+.ccm-root .ccm-item { width: min(100%, 600px); }
+.vline { width: 2px; height: 18px; background: var(--gold); }
+.vline.tall { height: 22px; }
+.link-word { font-size: .78rem; font-style: italic; color: var(--gold); font-weight: 600; padding: 4px 0; position: relative; }
+
+.ccm-branches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 0; position: relative; padding-top: 22px; align-items: start; }
+.ccm-branches::before { content: ""; position: absolute; top: 0; left: 12.5%; right: 12.5%; height: 2px; background: var(--gold); }
+.branch { display: flex; flex-direction: column; align-items: center; position: relative; }
+.branch::before { content: ""; position: absolute; top: -22px; left: 50%; width: 2px; height: 22px; background: var(--gold); }
+.branch .link-word { margin-bottom: 6px; }
+.branch .ccm-item { width: 100%; }
+
+.ccm-item { background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.16); border-radius: 14px; transition: border-color .3s, background .3s, transform .3s, box-shadow .3s; overflow: hidden; }
+.ccm-item:hover { border-color: var(--gold); transform: translateY(-3px); }
+.ccm-item.seen { border-color: var(--gold); background: rgba(255,255,255,.12); }
+.ccm-item.open { box-shadow: 0 14px 34px rgba(0,0,0,.25); }
+.ccm-card { width: 100%; display: block; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 16px; cursor: pointer; }
+.ccm-title { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 800; font-size: .98rem; letter-spacing: -0.01em; line-height: 1.2; }
+.ccm-title i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--terracotta); display: inline-block; }
+.ccm-item.sol .ccm-title i { background: #5FBF92; }
+.ccm-hint { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+.ccm-hint::before { content: "+"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); color: var(--petrol); font-size: 1rem; line-height: 1; font-weight: 800; transition: transform .35s; }
+.ccm-item.open .ccm-hint::before { transform: rotate(45deg); }
+
+.ccm-body { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1), opacity .4s ease, visibility 0s linear .5s; }
+.ccm-item.open .ccm-body { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1), opacity .4s ease .08s, visibility 0s; }
+.ccm-body-inner { min-height: 0; overflow: hidden; padding: 0 16px; }
+.ccm-item.open .ccm-body-inner { padding-bottom: 16px; }
+.ccm-body-inner ul { margin: 0; padding-left: 1.1em; font-size: .92rem; color: #D5E2E0; }
+.ccm-body-inner li { margin-bottom: 4px; }
+.ccm-body-inner p { margin: 0; font-size: .96rem; }
+.ccm-item.open .ccm-body-inner li, .ccm-item.open .ccm-body-inner p { animation: ccmIn .55s cubic-bezier(.2,.7,.2,1) both; }
+.ccm-item.open .ccm-body-inner li:nth-child(2) { animation-delay: .1s; }
+.ccm-item.open .ccm-body-inner li:nth-child(3) { animation-delay: .2s; }
+@keyframes ccmIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Nodo central */
+.ccm-item.root { background: var(--cream); border-color: var(--gold); }
+.ccm-item.root:hover { border-color: var(--terracotta); }
+.ccm-item.root .ccm-card { text-align: center; padding: 18px 24px; }
+.ccm-item.root .ccm-title { justify-content: center; color: var(--petrol); font-size: 1.05rem; letter-spacing: .04em; text-transform: uppercase; }
+.ccm-item.root .ccm-hint { justify-content: center; color: var(--terracotta-dark); }
+.ccm-item.root .ccm-hint::before { background: var(--terracotta); color: #fff; }
+.ccm-item.root .ccm-body-inner { text-align: center; color: var(--ink); }
+.ccm-item.root .ccm-body-inner b { display: block; color: var(--petrol); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 2px; }
+
+@media (max-width: 860px) {
+  .ccm { padding: 22px; }
+  .ccm-branches { grid-template-columns: 1fr 1fr; padding-top: 8px; }
+  .ccm-branches::before, .branch::before { display: none; }
+}
+@media (max-width: 520px) { .ccm-branches { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .ccm-body, .ccm-item.open .ccm-body, .ccm-bar-fill, .ccm-hint::before { transition: none; }
+  .ccm-item.open .ccm-body-inner li, .ccm-item.open .ccm-body-inner p { animation: none; }
+}
+
+/* ---------- 8. Juego ---------- */
+.game-wrap { display: grid; grid-template-columns: 300px 1fr; gap: 28px; margin-top: 40px; align-items: start; }
+.game-info { padding: 26px; }
+.game-info h3 { font-size: 1.15rem; margin-top: 14px; }
+.game-info ol { padding-left: 1.2em; margin: 0 0 18px; color: var(--muted); font-size: .94rem; }
+.game-info ol li { margin-bottom: 6px; }
+.game-frame { padding: 12px; border-radius: 22px; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+.game-frame > div { border-radius: 14px; overflow: hidden; }
+@media (max-width: 900px) { .game-wrap { grid-template-columns: 1fr; } .game-info { order: 2; } }
+
+/* ---------- 9. Bibliografía ---------- */
+.biblio-tools { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin: 36px 0 20px; }
+.search { position: relative; flex: 1 1 280px; max-width: 420px; }
+.search input { width: 100%; padding: 13px 16px 13px 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font: inherit; font-size: .95rem; color: var(--ink); }
+.search input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(232,174,88,.25); }
+.search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); }
+.refs { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.ref { padding: 20px 22px 20px 26px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; position: relative; }
+.ref::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: var(--gold); }
+.ref-text { padding-left: 2em; text-indent: -2em; font-size: .95rem; line-height: 1.6; overflow-wrap: anywhere; }
+.ref-text a { color: var(--petrol-soft); }
+.ref-tag { display: inline-block; margin-top: 8px; text-indent: 0; }
+.copy-btn { border: 1px solid var(--line); background: var(--cream); color: var(--petrol); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background .2s; }
+.copy-btn:hover { background: var(--gold-soft); }
+.copy-btn.ok { background: #2F6B4F; color: #fff; border-color: #2F6B4F; }
+.no-results { display: none; color: var(--muted); padding: 20px; text-align: center; }
+.zotero-box { margin-top: 28px; padding: 24px 26px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--cream-deep); border-style: dashed; box-shadow: none; }
+.zotero-box h3 { font-size: 1.05rem; margin-bottom: 2px; }
+.zotero-box p { margin: 0; color: var(--muted); font-size: .9rem; max-width: 60ch; }
+@media (max-width: 600px) { .ref { grid-template-columns: 1fr; } .copy-btn { justify-self: start; } }
+
+/* ---------- 10. Conclusiones ---------- */
+.concl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 10px; }
+.concl-figure { margin: 0; }
+.concl-figure img { border-radius: 22px; box-shadow: var(--shadow-lg); width: 100%; }
+.concl-text p { color: var(--muted); }
+.commitments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+.commit { padding: 26px; border-top: 5px solid var(--terracotta); }
+.commit:nth-child(2) { border-top-color: var(--gold); }
+.commit:nth-child(3) { border-top-color: var(--petrol); }
+.commit b { font-size: 2.4rem; font-weight: 800; color: var(--cream-deep); line-height: 1; display: block; -webkit-text-stroke: 1.5px var(--petrol); }
+.commit h3 { font-size: 1.15rem; margin-top: 10px; }
+.commit p { color: var(--muted); font-size: .95rem; margin: 0; }
+.closing { margin-top: 44px; padding: 40px; text-align: center; background: var(--petrol); border: none; color: #fff; }
+.closing p { font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 700; color: #fff; max-width: 34ch; margin: 0 auto; letter-spacing: -0.015em; line-height: 1.35; }
+.closing p em { color: var(--gold); font-style: normal; }
+@media (max-width: 900px) { .concl-grid, .commitments { grid-template-columns: 1fr; } }
+
+/* ---------- 11. Pie de página y botón "arriba" ---------- */
+footer { background: #0E2729; color: #A9C0BE; padding: 56px 0 30px; font-size: .92rem; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; }
+footer h4 { color: #fff; font-size: .95rem; margin-bottom: 12px; }
+footer a { color: #DCE7E6; text-decoration: none; }
+footer a:hover { color: var(--gold); }
+footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.foot-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 36px; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: .84rem; }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
+
+.to-top { position: fixed; right: 20px; bottom: 20px; width: 48px; height: 48px; border-radius: 50%; background: var(--terracotta); color: #fff; border: none; box-shadow: 0 10px 24px rgba(200,90,50,.35); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; transform: translateY(10px); z-index: 900; display: grid; place-items: center; }
+.to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+.to-top svg { width: 20px; height: 20px; }
+
+/* ---------- 12. Apoyo y red familiar ---------- */
+.apoyo-sub { font-size: 1.35rem; margin-top: 56px; }
+.apoyo-sub:first-of-type { margin-top: 44px; }
+.apoyo-intro { color: var(--muted); max-width: 64ch; margin-bottom: 0; }
+.tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+.tip { padding: 24px; }
+.tip b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gold-soft); color: var(--petrol); font-weight: 800; margin-bottom: 12px; }
+.tip h4 { font-size: 1.02rem; margin-bottom: 6px; }
+.tip p { font-size: .93rem; color: var(--muted); margin: 0; }
+.tip ul { margin: 8px 0 0; padding-left: 1.1em; font-size: .9rem; color: var(--muted); }
+.tip.alert { background: var(--gold-soft); border-color: #EBCF9C; }
+.tip.alert p, .tip.alert ul { color: var(--ink); }
+
+.fam-steps { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; counter-reset: fam; }
+.fam-step { padding: 24px 24px 24px 74px; position: relative; counter-increment: fam; }
+.fam-step::before { content: counter(fam); position: absolute; left: 22px; top: 22px; width: 34px; height: 34px; border-radius: 50%; background: var(--petrol); color: var(--gold); display: grid; place-items: center; font-weight: 800; }
+.fam-step h4 { font-size: 1.05rem; margin-bottom: 6px; }
+.fam-step p { font-size: .94rem; color: var(--muted); margin: 0 0 8px; }
+.fam-step p:last-child { margin-bottom: 0; }
+.fam-step .say { font-size: .92rem; color: var(--petrol); font-weight: 600; border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; margin: 8px 0 0; }
+
+.swap { display: grid; gap: 12px; margin-top: 22px; }
+.swap-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.swap-row > div { padding: 16px 20px; border-radius: var(--radius-sm); font-size: .95rem; }
+.swap-row .no { background: #FBEDE7; border: 1px solid #F1CDBE; color: #7A3418; }
+.swap-row .yes { background: #F3FAF6; border: 1px solid #A9CDB9; color: #1F5A40; font-weight: 600; }
+.swap-row small { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 2px; opacity: .8; }
+
+.remember { margin-top: 56px; padding: 56px 40px; border-radius: 26px; text-align: center; color: #E6EFEE; position: relative; overflow: hidden; background: linear-gradient(140deg, var(--petrol), var(--petrol-soft)); box-shadow: var(--shadow-lg); }
+.remember::before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(232, 174, 88, .28), transparent 66%); left: 50%; top: -250px; transform: translateX(-50%); pointer-events: none; }
+.remember > * { position: relative; }
+.remember-heart { width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 50%; background: var(--gold); color: var(--petrol); display: grid; place-items: center; }
+.remember-heart svg { width: 28px; height: 28px; }
+.remember h3 { color: #fff; font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: .3em; }
+.remember h3 em { font-style: normal; color: var(--gold); }
+.remember p { max-width: 58ch; margin: 0 auto 1em; color: #C7D7D6; font-size: 1.05rem; }
+.remember-lines { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 720px; margin: 30px auto 0; text-align: left; }
+.remember .help { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 18px 20px; }
+.remember .help small { color: var(--gold); font-weight: 700; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; }
+.remember .help b { display: block; color: #fff; font-size: 1.4rem; margin: 4px 0 2px; }
+.remember .help b a { color: #fff; text-decoration: none; }
+.remember .help p { color: #BFD1CF; font-size: .86rem; margin: 0; max-width: none; }
+.apoyo-note { font-size: .82rem; color: var(--muted); margin-top: 16px; }
+
+@media (max-width: 900px) {
+  .tips, .fam-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .swap-row, .remember-lines { grid-template-columns: 1fr; }
+  .remember { padding: 40px 22px; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#presentacion">Saltar al contenido</a>
+
+  <!-- ================= NAVEGACIÓN ================= -->
+  <header class="nav" id="nav">
+    <div class="container">
+      <a href="#inicio" class="brand" aria-label="Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">AS</span>
+        <span>Adultocentrismo &amp; Salud Mental</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#presentacion">Presentación</a></li>
+        <li><a href="#formulario">Formulario</a></li>
+        <li><a href="#organizadores">Organizadores</a></li>
+        <li><a href="#mapa-interactivo" class="nav-map">Mapa Interactivo</a></li>
+        <li><a href="#juego">Juego</a></li>
+        <li><a href="#bibliografia">Bibliografía</a></li>
+        <li><a href="#conclusiones">Conclusiones</a></li>
+        <li><a href="#apoyo">Apoyo</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 1. PORTADA / INICIO ================= -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow reveal">Proyecto de investigación · UABC</span>
+          <h1 class="reveal d1">Adultocentrismo y <em>salud mental</em> juvenil</h1>
+          <p class="hero-sub reveal d2">Silencio emocional, estigma y relaciones intergeneracionales</p>
+          <p class="hero-intro reveal d2">
+            El adultocentrismo es un sistema cultural e institucional que coloca la mirada adulta como única medida de madurez y razón.
+            Cuando la voz de las juventudes se minimiza con frases como «son cosas de la edad», el malestar emocional se esconde,
+            se estigmatiza pedir ayuda y se debilita la confianza entre generaciones. Este proyecto analiza cómo esa estructura
+            afecta la salud mental adolescente y qué podemos hacer para transformarla.
+          </p>
+
+          <div class="card author-card reveal d3">
+            <div><small>Autor</small><strong>Sebastián López Moreno</strong></div>
+            <div><small>Grupo</small><strong>407</strong></div>
+            <div><small>Materia</small><strong>Tecnologías para la Generación del Conocimiento</strong></div>
+            <div><small>Docente</small><strong>Marissa Aide Girón Rodríguez</strong></div>
+            <div><small>Institución</small><strong>UABC · Facultad de Ciencias Humanas</strong></div>
+          </div>
+
+          <div class="btn-row reveal d4">
+            <a href="#presentacion" class="btn btn-primary">Explorar el proyecto
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a href="#mapa-interactivo" class="btn btn-outline">Ver mapa conceptual</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure reveal d2">
+          <img src="img/portada-silencio.webp" alt="Ilustración de un adolescente sentado en silencio junto a una ventana mientras, en el piso de arriba, un grupo de adultos conversa sin notarlo." width="1600" height="900" />
+          <div class="hero-stat">
+            <b>1 de 7</b>
+            <span>adolescentes de 10 a 19 años vive con algún trastorno mental (OMS, 2025).</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= 2. PRESENTACIÓN DEL TEMA ================= -->
+    <section class="bg-alt" id="presentacion">
+      <div class="container">
+        <span class="eyebrow reveal">Presentación del tema</span>
+        <h2 class="section-title reveal d1">Los cuatro ejes de la investigación</h2>
+        <p class="lead reveal d2">Un recorrido por la definición del adultocentrismo, los estereotipos que invalidan el malestar juvenil, el efecto de los ambientes invalidantes y la magnitud del problema según la evidencia internacional.</p>
+
+        <div class="ejes">
+          <article class="card eje reveal">
+            <span class="eje-num">EJE 01 · DEFINICIÓN</span>
+            <h3>El adultocentrismo como estructura de poder</h3>
+            <p>Desde una perspectiva foucaulteana, Vásquez (2013) describe el adultocentrismo como un entramado que subordina la experiencia juvenil a través de cuatro mecanismos:</p>
+            <ul>
+              <li><strong>Regímenes de verdad:</strong> el criterio adulto se asume como única medida de razón.</li>
+              <li><strong>Disciplina institucional:</strong> familias y escuelas priorizan la obediencia sobre la escucha.</li>
+              <li><strong>Colonialidad adultocéntrica:</strong> la juventud se concibe como una etapa incompleta.</li>
+              <li><strong>Biopolítica cultural:</strong> se etiqueta al joven según normas de silencio.</li>
+            </ul>
+          </article>
+
+          <article class="card eje reveal d1">
+            <span class="eje-num">EJE 02 · DISCURSO GENERACIONAL</span>
+            <h3>Estereotipos: la «generación de cristal»</h3>
+            <p>Etiquetas despectivas reducen la expresión emocional de los jóvenes a supuesta fragilidad o exageración, e invisibilizan trastornos reales como la ansiedad y la depresión (Bernal Cardona &amp; Coronado Pérez, 2023).</p>
+            <p>Cuando el discurso adulto idealiza el silencio o el «aguante» de generaciones anteriores, pedir ayuda psicológica se percibe como debilidad.</p>
+            <p class="quote">Hablar de salud mental no es fragilidad: es romper tabúes y defender límites.</p>
+          </article>
+
+          <article class="card eje reveal">
+            <span class="eje-num">EJE 03 · MECANISMO DE IMPACTO</span>
+            <h3>Ambientes invalidantes y bienestar psicológico</h3>
+            <p>En un estudio con 546 participantes, Amau-Rios et al. (2025) demostraron que los ambientes invalidantes —del contexto actual y de la figura paterna durante la infancia— afectan negativamente la salud mental, porque obstruyen el avance hacia conductas basadas en valores y metas significativas.</p>
+            <p>En la adolescencia, frases como «no tienes motivos para sentirte así» bloquean estrategias sanas de afrontamiento: el joven internaliza la culpa y oculta su malestar.</p>
+          </article>
+
+          <article class="card eje eje-oms reveal d1">
+            <span class="eje-num">EJE 04 · PANORAMA EPIDEMIOLÓGICO</span>
+            <h3>Lo que dicen los datos</h3>
+            <div class="big-stats">
+              <div><b>14.3 %</b><span>de adolescentes (10–19 años) tiene algún trastorno mental (OMS, 2025)</span></div>
+              <div><b>~50 %</b><span>de los problemas de salud mental inicia antes de los 14 años (Solmi et al., 2022)</span></div>
+              <div><b>20 %</b><span>de la población busca ayuda profesional en México (UDG, 2025)</span></div>
+            </div>
+            <p>Los trastornos mentales representan el 15 % de la carga mundial de morbimortalidad en este grupo de edad. Aun así, el estigma hace que la mayoría no reciba acompañamiento oportuno.</p>
+          </article>
+        </div>
+
+        <div class="cycle">
+          <h3 class="reveal">Ciclo de ignorancia sobre la salud mental adolescente</h3>
+          <div class="cycle-steps">
+            <div class="card cycle-step reveal"><b>1</b><h4>Invalidación adulta</h4><p>Frases como «son cosas de la edad» niegan la legitimidad del sufrimiento.</p></div>
+            <div class="card cycle-step reveal d1"><b>2</b><h4>Estigma y culpa</h4><p>El adolescente internaliza que sentir ansiedad o tristeza es una falla personal.</p></div>
+            <div class="card cycle-step reveal d2"><b>3</b><h4>Desinformación</h4><p>Sin educación emocional, no distingue señales de alerta ni rutas de apoyo.</p></div>
+            <div class="card cycle-step reveal d3"><b>4</b><h4>Aislamiento</h4><p>Oculta sus síntomas o busca respuestas sin guía profesional.</p></div>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="ambitos">
+            <thead>
+              <tr><th>Ámbito</th><th>Práctica adultocéntrica</th><th>Efecto en la salud mental</th><th>Alternativa saludable</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Familia</td><td>Minimizar emociones por la edad</td><td>Culpa, silencio y ocultamiento</td><td>Escucha activa y validación emocional</td></tr>
+              <tr><td>Escuela</td><td>Disciplina sin participación juvenil</td><td>Estrés crónico y desafección</td><td>Espacios de diálogo estudiantil</td></tr>
+              <tr><td>Discurso social</td><td>Burla («generación de cristal»)</td><td>Estigma al solicitar apoyo</td><td>Educación libre de estereotipos</td></tr>
+              <tr><td>Atención clínica</td><td>Decidir sin consultar al joven</td><td>Desconfianza y abandono terapéutico</td><td>Consentimiento informado y trato digno</td></tr>
+            </tbody>
+          </table>
+          <p class="table-caption">Tabla 1. Adultocentrismo por ámbito cotidiano. Elaboración propia con base en Vásquez (2013) y Bernal Cardona &amp; Coronado Pérez (2023).</p>
+        </div>
+
+        <div class="docs">
+          <article class="card doc reveal">
+            <div class="doc-icon ppt" aria-hidden="true">PPTX</div>
+            <div>
+              <h3>Presentación del proyecto</h3>
+              <p>Nueve diapositivas con el marco conceptual, el panorama epidemiológico, el ciclo de ignorancia, el análisis por entorno y las conclusiones.</p>
+              <div class="btn-row">
+                <a class="btn btn-primary online-view" data-file="archivos/P3_Presentaciones_Lopez_Sebastian.pptx" href="archivos/P3_Presentaciones_Lopez_Sebastian.pptx" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  Ver en línea
+                </a>
+                <a class="btn btn-outline" href="archivos/P3_Presentaciones_Lopez_Sebastian.pptx" download>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                  Descargar
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="card doc reveal d1">
+            <div class="doc-icon doc" aria-hidden="true">DOCX</div>
+            <div>
+              <h3>Documento de investigación</h3>
+              <p>Texto completo en Word: introducción, estereotipos generacionales, ambientes invalidantes, relaciones intergeneracionales, conclusión y referencias.</p>
+              <div class="btn-row">
+                <a class="btn btn-dark online-view" data-file="archivos/P1_Word_Lopez_Sebastian.docx" href="archivos/P1_Word_Lopez_Sebastian.docx" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  Ver en línea
+                </a>
+                <a class="btn btn-outline" href="archivos/P1_Word_Lopez_Sebastian.docx" download>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                  Descargar
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. ANÁLISIS DEL FORMULARIO ================= -->
+    <section id="formulario">
+      <div class="container">
+        <div class="survey-head">
+          <div>
+            <span class="eyebrow reveal">Análisis del formulario</span>
+            <h2 class="section-title reveal d1">Encuesta: «Adolescentes ignorados por adultos»</h2>
+            <p class="lead reveal d2">Resultados de la encuesta aplicada mediante Google Forms sobre conocimiento en salud mental, comunicación con madres y padres y confianza en los adultos.</p>
+          </div>
+          <div class="form-cta reveal d2">
+            <h3>Participa en la encuesta</h3>
+            <p>Tu opinión ayuda a comprender cómo viven los jóvenes la comunicación sobre salud mental. Es anónima y toma pocos minutos.</p>
+            <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe6IN-gLfH6KXxi9CU-alteTTEmtbLSzpgTTpEvqmEoVOvLfw/viewform?usp=dialog" target="_blank" rel="noopener">
+              Abrir el Formulario de Google
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="card kpi reveal"><small>Total de respuestas</small><b>24</b></div>
+          <div class="card kpi reveal d1"><small>Edad promedio</small><b>19.1 <span>años</span></b></div>
+          <div class="card kpi reveal d2"><small>Rango de edad</small><b>17–28 <span>años</span></b></div>
+          <div class="card kpi hl reveal d3"><small>Importancia de la salud mental</small><b>5/5 <span>100 %</span></b></div>
+        </div>
+
+        <!-- Las gráficas se generan con js/charts.js a partir de js/data/survey.js -->
+        <div class="charts" id="charts"></div>
+
+        <div class="findings">
+          <div class="card reveal">
+            <h3>Observaciones principales</h3>
+            <ul>
+              <li>La mitad de los participantes (50 %) reconoce que <strong>le es complicado hablar de salud mental con sus padres</strong>, aunque lo intenta; solo una de cada cuatro personas se siente segura al hacerlo.</li>
+              <li>Ante un problema emocional, la mayoría acudiría a <strong>profesionales (45.8 %)</strong> o <strong>amistades (41.7 %)</strong>; apenas el 12.5 % hablaría primero con su madre o padre.</li>
+              <li>Aunque el 79.2 % describe su relación con sus padres como buena o muy buena, esa cercanía <strong>no siempre se traduce en confianza</strong> para hablar de emociones.</li>
+              <li>El conocimiento sobre salud mental más frecuente es <strong>«regular» (50 %)</strong>, lo que confirma la necesidad de alfabetización emocional.</li>
+              <li>El 75 % cree que los adultos estarían dispuestos a escuchar sin juzgar, una base para construir vínculos más horizontales.</li>
+            </ul>
+          </div>
+          <div class="card survey-concl reveal d1">
+            <h3>Conclusión de la encuesta</h3>
+            <p>Los resultados muestran que no todas las personas viven la comunicación de la misma manera y que las preferencias sobre con quién hablar varían. Es importante que los adultos escuchen con respeto, eviten juzgar y generen confianza para que los jóvenes puedan expresar lo que sienten.</p>
+            <p>Estos resultados representan solamente a quienes contestaron la encuesta, por lo que no deben tomarse como una representación de todos los adolescentes.</p>
+            <a class="btn btn-dark" href="archivos/P2_Excel_Lopez_Sebastian.xlsx" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Descargar resultados (Excel)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. ORGANIZADORES GRÁFICOS ================= -->
+    <section class="bg-alt" id="organizadores">
+      <div class="container">
+        <span class="eyebrow reveal">Organizadores gráficos</span>
+        <h2 class="section-title reveal d1">Material visual del proyecto</h2>
+        <p class="lead reveal d2">Ilustraciones y figuras que acompañan la investigación. El mapa conceptual del proyecto ahora es una actividad interactiva en la sección «Mapa Interactivo».</p>
+
+        <h3 class="gallery-title reveal">Recursos visuales del proyecto</h3>
+        <div class="gallery">
+          <button class="card g-item g-a reveal" data-full="img/portada-silencio.webp" data-caption="Silencio emocional: el adolescente queda al margen de la conversación adulta.">
+            <div class="g-media"><img src="img/portada-silencio.webp" alt="Adolescente sentado junto a una ventana mientras los adultos conversan en otro piso." loading="lazy" /></div>
+            <div class="g-cap"><strong>Silencio emocional</strong><span>Portada de la presentación</span></div>
+          </button>
+          <button class="card g-item g-b reveal d1" data-full="img/escalera-poder.webp" data-caption="La jerarquía por edad: una escalera que separa la voz adulta de la juvenil.">
+            <div class="g-media"><img class="pos-top" src="img/escalera-poder.webp" alt="Ilustración de un niño al pie de una escalera mirando a un adulto en la cima." loading="lazy" /></div>
+            <div class="g-cap"><strong>El poder organizado por edad</strong><span>Introducción · marco conceptual</span></div>
+          </button>
+          <button class="card g-item g-c contain reveal" data-full="img/figura1-solmi.webp" data-caption="Figura 1. Porcentaje de casos con inicio antes de los 25 años por diagnóstico (Solmi et al., 2022).">
+            <div class="g-media"><img src="img/figura1-solmi.webp" alt="Gráfica de barras: porcentaje de casos con inicio antes de los 25 años en TOC, ansiedad y miedo, trastornos alimentarios y ansiedad social." loading="lazy" /></div>
+            <div class="g-cap"><strong>Figura 1. Edad de inicio</strong><span>Casos con inicio antes de los 25 años (Solmi et al., 2022)</span></div>
+          </button>
+          <button class="card g-item g-d reveal d1" data-full="img/dialogo-intergeneracional.webp" data-caption="Diálogo intergeneracional: escuchar a los jóvenes, no hablar por ellos.">
+            <div class="g-media"><img src="img/dialogo-intergeneracional.webp" alt="Ilustración de una madre y su hija conversando con calma frente a frente." loading="lazy" /></div>
+            <div class="g-cap"><strong>Diálogo intergeneracional</strong><span>Conclusión de la presentación</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. MAPA INTERACTIVO (conceptual) ================= -->
+    <section class="map-section" id="mapa-interactivo">
+      <div class="container">
+        <span class="map-badge reveal">Sección destacada</span><br />
+        <span class="eyebrow reveal">Mapa conceptual interactivo</span>
+        <h2 class="section-title reveal d1">Descubre el mapa conceptual</h2>
+        <p class="lead reveal d2">Presiona cada tarjeta para revelar su contenido. Al descubrir las cinco, tendrás la visión completa de cómo se relacionan el adultocentrismo, el impacto en la salud mental y las soluciones.</p>
+
+        <div class="ccm reveal d2">
+          <div class="ccm-top">
+            <div>
+              <h3>Mapa conceptual</h3>
+              <p>Sebastián López Moreno | 407</p>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary online-view" data-file="archivos/mapa_conceptual_Lopez_Sebastian.pptx" href="archivos/mapa_conceptual_Lopez_Sebastian.pptx" target="_blank" rel="noopener">Ver original</a>
+              <a class="btn btn-outline" href="archivos/mapa_conceptual_Lopez_Sebastian.pptx" download>Descargar PPTX</a>
+            </div>
+          </div>
+
+          <div class="ccm-progress" role="status" aria-live="polite">
+            <span class="ccm-count" id="ccmCount">0/5 descubiertos</span>
+            <div class="ccm-bar" role="progressbar" aria-label="Progreso del mapa conceptual" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="ccmBar"><div class="ccm-bar-fill" id="ccmFill"></div></div>
+            <button class="ccm-reset" type="button" id="ccmReset">Reiniciar</button>
+            <p class="ccm-done" id="ccmDone">¡Mapa completo! Descubriste los cinco conceptos: ahora ya sabes cómo se conectan.</p>
+          </div>
+
+          <div class="ccm-root">
+            <div class="ccm-item root">
+              <button class="ccm-card" type="button" aria-expanded="false" aria-controls="ccm-b0">
+                <span class="ccm-title">Adultocentrismo y salud mental</span>
+                <span class="ccm-hint">Presiona para revelar</span>
+              </button>
+              <div class="ccm-body" id="ccm-b0"><div class="ccm-body-inner"><p><b>Definición · «es»</b>Sistema de poder que prioriza la visión adulta y subordina la voz de adolescentes y jóvenes.</p></div></div>
+            </div>
+            <div class="vline tall"></div>
+          </div>
+
+          <div class="ccm-branches">
+            <div class="branch">
+              <span class="link-word">se caracteriza por</span>
+              <div class="ccm-item">
+                <button class="ccm-card" type="button" aria-expanded="false" aria-controls="ccm-b1">
+                  <span class="ccm-title"><i></i>Características</span>
+                  <span class="ccm-hint">Presiona para revelar</span>
+                </button>
+                <div class="ccm-body" id="ccm-b1"><div class="ccm-body-inner"><ul><li>Regímenes de verdad</li><li>Disciplina institucional</li><li>Estereotipos («generación de cristal»)</li></ul></div></div>
+              </div>
+            </div>
+            <div class="branch">
+              <span class="link-word">causa</span>
+              <div class="ccm-item">
+                <button class="ccm-card" type="button" aria-expanded="false" aria-controls="ccm-b2">
+                  <span class="ccm-title"><i></i>Impacto clínico</span>
+                  <span class="ccm-hint">Presiona para revelar</span>
+                </button>
+                <div class="ccm-body" id="ccm-b2"><div class="ccm-body-inner"><ul><li>Desarrollo de trastornos</li><li>Ambientes invalidantes</li><li>Bloqueo de metas</li></ul></div></div>
+              </div>
+            </div>
+            <div class="branch">
+              <span class="link-word">afecta mediante</span>
+              <div class="ccm-item">
+                <button class="ccm-card" type="button" aria-expanded="false" aria-controls="ccm-b3">
+                  <span class="ccm-title"><i></i>Riesgos</span>
+                  <span class="ccm-hint">Presiona para revelar</span>
+                </button>
+                <div class="ccm-body" id="ccm-b3"><div class="ccm-body-inner"><ul><li>Ignorancia emocional</li><li>Estigma al pedir ayuda</li><li>Ruptura adulto-joven</li></ul></div></div>
+              </div>
+            </div>
+            <div class="branch">
+              <span class="link-word">requiere</span>
+              <div class="ccm-item sol">
+                <button class="ccm-card" type="button" aria-expanded="false" aria-controls="ccm-b4">
+                  <span class="ccm-title"><i></i>Soluciones</span>
+                  <span class="ccm-hint">Presiona para revelar</span>
+                </button>
+                <div class="ccm-body" id="ccm-b4"><div class="ccm-body-inner"><ul><li>Escucha sin estigmas</li><li>Educación emocional</li><li>Vínculos horizontales</li></ul></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. JUEGO INTERACTIVO ================= -->
+    <section id="juego">
+      <div class="container">
+        <span class="eyebrow reveal">Juego interactivo</span>
+        <h2 class="section-title reveal d1">Pon a prueba lo que aprendiste</h2>
+        <p class="lead reveal d2">Un quiz creado en Genially para repasar los conceptos clave del proyecto: adultocentrismo, estereotipos generacionales, ambientes invalidantes y alternativas saludables.</p>
+
+        <div class="game-wrap">
+          <aside class="card game-info reveal">
+            <span class="pill">Quiz Esencial</span>
+            <h3>¿Cómo jugar?</h3>
+            <ol>
+              <li>Pulsa el botón de inicio dentro del juego.</li>
+              <li>Lee cada pregunta y elige la respuesta correcta.</li>
+              <li>Revisa tu resultado al final y vuelve a intentarlo.</li>
+            </ol>
+            <a class="btn btn-gold" href="https://view.genially.com/6b17d8375233e8871eb19365" target="_blank" rel="noopener">Abrir en pantalla completa</a>
+          </aside>
+          <div class="game-frame reveal d1">
+            <div style="width: 100%;"><div style="position: relative; padding-bottom: 56.25%; padding-top: 0; height: 0;"><iframe title="Quiz Esencial" frameborder="0" width="1200" height="675" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://view.genially.com/6b17d8375233e8871eb19365" type="text/html" allowscriptaccess="always" allowfullscreen="true" scrolling="yes" allownetworking="all"></iframe></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. BIBLIOGRAFÍA ================= -->
+    <section class="bg-alt" id="bibliografia">
+      <div class="container">
+        <span class="eyebrow reveal">Gestor bibliográfico · Zotero</span>
+        <h2 class="section-title reveal d1">Referencias en formato APA 7.ª edición</h2>
+        <p class="lead reveal d2">Fuentes consultadas para la investigación, organizadas en orden alfabético. Puedes buscar por autor, año o tema y copiar cada referencia.</p>
+
+        <div class="biblio-tools reveal">
+          <label class="search">
+            <span class="sr-only">Buscar referencia</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="refSearch" placeholder="Buscar por autor, año o tema…" autocomplete="off" />
+          </label>
+          <span class="pill" id="refCount">7 referencias</span>
+        </div>
+
+        <ol class="refs" id="refs">
+          <li class="card ref reveal">
+            <div class="ref-text">Amau-Rios, E. N., Jara-Chuquihuara, M. A., Ospina-Valencia, S., Sifuentes-Villanueva, B., Tintaya-Pelaes, M. E., Velasquez-Huiza, M., &amp; Okumura-Clark, A. (2025). Ambientes invalidantes, conductas basadas en valores y salud mental: Un modelo explicativo basado en perspectivas de intervención conductuales-contextuales. <i>Revista de Psicopatología y Psicología Clínica, 30</i>(3), 203–216. <a href="https://doi.org/10.5944/rppc.44993" target="_blank" rel="noopener">https://doi.org/10.5944/rppc.44993</a><br /><span class="pill ref-tag">Artículo científico</span></div>
+            <button class="copy-btn" type="button">Copiar</button>
+          </li>
+          <li class="card ref reveal">
+            <div class="ref-text">Bernal Cardona, D., &amp; Coronado Pérez, J. (2023). <i>El desafío de los estereotipos generacionales</i> [Trabajo de fin de grado, Universidad de La Laguna]. <a href="https://riull.ull.es/xmlui/bitstream/handle/915/33812/Desafio%20de%20los%20estereotipos%20generacionales..pdf?sequence=1&amp;isAllowed=y" target="_blank" rel="noopener">https://riull.ull.es/xmlui/bitstream/handle/915/33812/Desafio%20de%20los%20estereotipos%20generacionales..pdf</a><br /><span class="pill ref-tag">Trabajo de grado</span></div>
+            <button class="copy-btn" type="button">Copiar</button>
+          </li>
+          <li class="card ref reveal">
+            <div class="ref-text">Organización Mundial de la Salud. (2025). <i>La salud mental de los adolescentes</i>. <a href="https://www.who.int/es/news-room/fact-sheets/detail/adolescent-mental-health" target="_blank" rel="noopener">https://www.who.int/es/news-room/fact-sheets/detail/adolescent-mental-health</a><br /><span class="pill ref-tag">OMS · Nota descriptiva</span></div>
+            <button class="copy-btn" type="button">Copiar</button>
+          </li>
+          <li class="card ref reveal">
+            <div class="ref-text">Solmi, M., Radua, J., Olivola, M., Croce, E., Soardo, L., Salazar de Pablo, G., Il Shin, J., Kirkbride, J. B., Jones, P., Kim, J. H., Kim, J. Y., Carvalho, A. F., Seeman, M. V., Correll, C. U., &amp; Fusar-Poli, P. (2022). Age at onset of mental disorders worldwide: Large-scale meta-analysis of 192 epidemiological studies. <i>Molecular Psychiatry, 27</i>(1), 281–295. <a href="https://doi.org/10.1038/s41380-021-01161-7" target="_blank" rel="noopener">https://doi.org/10.1038/s41380-021-01161-7</a><br /><span class="pill ref-tag">Metaanálisis</span></div>
+            <button class="copy-btn" type="button">Copiar</button>
+          </li>
+          <li class="card ref reveal">
+            <div class="ref-text">Universidad de Guadalajara. (2025). <i>Uno de cada siete adolescentes en el mundo padece un trastorno de salud mental</i>. <a href="https://udg.mx/noticia/uno-de-cada-siete-adolescentes-en-el-mundo-padece-un-trastorno-de-salud-mental" target="_blank" rel="noopener">https://udg.mx/noticia/uno-de-cada-siete-adolescentes-en-el-mundo-padece-un-trastorno-de-salud-mental</a><br /><span class="pill ref-tag">Nota informativa</span></div>
+            <button class="copy-btn" type="button">Copiar</button>
+          </li>
+          <li class="card ref reveal">
+            <div class="ref-text">Universidad Externado de Colombia. (s. f.). <i>Documento de repositorio sobre adultocentrismo y juventudes</i>. <a href="https://bdigital.uexternado.edu.co/server/api/core/bitstreams/097941a4-465d-4d7b-9d7c-7daba6e464cd/content" target="_blank" rel="noopener">https://bdigital.uexternado.edu.co/server/api/core/bitstreams/097941a4-465d-4d7b-9d7c-7daba6e464cd/content</a><br /><span class="pill ref-tag">Repositorio académico</span></div>
+            <button class="copy-btn" type="button">Copiar</button>
+          </li>
+          <li class="card ref reveal">
+            <div class="ref-text">Vásquez, J. D. (2013). Adultocentrismo y juventud: Aproximaciones foucaulteanas. <i>Sophia, Colección de Filosofía de la Educación</i>, (15), 217–234. <a href="https://doi.org/10.17163/soph.n15.2013.08" target="_blank" rel="noopener">https://doi.org/10.17163/soph.n15.2013.08</a><br /><span class="pill ref-tag">Artículo científico</span></div>
+            <button class="copy-btn" type="button">Copiar</button>
+          </li>
+        </ol>
+        <p class="no-results" id="noResults">No se encontraron referencias con ese término.</p>
+
+        <div class="card zotero-box reveal">
+          <div>
+            <h3>Bibliografía exportada desde Zotero</h3>
+            <p>Consulta el archivo HTML original generado con el gestor bibliográfico Zotero, que reúne las fuentes registradas durante la investigación.</p>
+          </div>
+          <a class="btn btn-dark" href="/referencias" rel="noopener" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M20 17v4H6.5a2.5 2.5 0 0 1 0-5"/></svg>
+            Abrir referencias de Zotero
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. CONCLUSIONES ================= -->
+    <section id="conclusiones">
+      <div class="container">
+        <div class="concl-grid">
+          <div class="concl-text">
+            <span class="eyebrow reveal">Conclusiones generales</span>
+            <h2 class="section-title reveal d1">Superar el adultocentrismo protege la salud mental</h2>
+            <p class="reveal d2">El adultocentrismo no es solo una actitud generacional: es una estructura que silencia el malestar adolescente, fomenta la ignorancia sobre la propia salud mental y debilita los vínculos entre adultos y jóvenes.</p>
+            <p class="reveal d2">Los datos de la OMS y los resultados de la encuesta coinciden en algo esencial: muchos jóvenes valoran su salud mental, pero no siempre encuentran en casa o en la escuela un espacio seguro para hablar de ella. Transformar esa realidad depende de que los adultos dejen de hablar <em>por</em> los jóvenes y empiecen a escuchar <em>a</em> los jóvenes.</p>
+          </div>
+          <figure class="concl-figure reveal d2">
+            <img src="img/dialogo-intergeneracional.webp" alt="Una madre y su hija conversan con calma, en un ambiente cálido y de confianza." loading="lazy" />
+          </figure>
+        </div>
+
+        <div class="commitments">
+          <article class="card commit reveal"><b>01</b><h3>Escucha activa sin estigmas</h3><p>Validar el malestar adolescente, sin minimizarlo ni ridiculizarlo, rompe el silencio y permite detectar riesgos a tiempo.</p></article>
+          <article class="card commit reveal d1"><b>02</b><h3>Educación emocional</h3><p>Impulsar la alfabetización en salud mental desde edades tempranas para identificar síntomas, conocer rutas de apoyo y pedir ayuda.</p></article>
+          <article class="card commit reveal d2"><b>03</b><h3>Vínculos horizontales</h3><p>Reconocer a las juventudes como sujetos de derechos e interlocutores válidos, en relaciones basadas en el respeto y la corresponsabilidad.</p></article>
+        </div>
+
+        <div class="card closing reveal">
+          <p>Cuidar la salud mental juvenil exige <em>escuchar a los jóvenes</em>, no hablar por ellos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. APOYO Y RED FAMILIAR ================= -->
+    <section class="bg-alt" id="apoyo">
+      <div class="container">
+        <span class="eyebrow reveal">Apoyo y red familiar</span>
+        <h2 class="section-title reveal d1">Pedir ayuda también es una forma de cuidarte</h2>
+        <p class="lead reveal d2">Superar el adultocentrismo empieza por conversaciones más honestas, dentro y fuera de casa. Aquí encontrarás ideas prácticas para buscar información y apoyo profesional, y una guía para hablar en familia.</p>
+
+        <h3 class="apoyo-sub reveal">Cómo buscar información y ayuda profesional</h3>
+        <p class="apoyo-intro reveal">No necesitas tener «un problema grave» para pedir apoyo. Estos pasos ayudan a empezar con claridad.</p>
+        <div class="tips">
+          <article class="card tip reveal"><b>1</b><h4>Parte de fuentes confiables</h4><p>Consulta organismos de salud, universidades e instituciones públicas. Desconfía de diagnósticos de redes sociales: pueden orientar, pero no sustituyen una valoración profesional.</p></article>
+          <article class="card tip reveal d1"><b>2</b><h4>Reconoce las señales</h4><p>Presta atención si, durante varias semanas, notas cambios que te afectan:</p><ul><li>Tristeza, ansiedad o irritabilidad constantes</li><li>Cambios en el sueño o el apetito</li><li>Aislamiento o pérdida de interés</li></ul></article>
+          <article class="card tip reveal d2"><b>3</b><h4>Elige a quién acudir</h4><p>Puedes empezar por la orientación escolar, el servicio de salud de tu escuela o universidad, un médico general o un profesional de psicología. Si no sabes por dónde empezar, una línea de ayuda puede orientarte.</p></article>
+          <article class="card tip reveal"><b>4</b><h4>Prepara tu primera cita</h4><p>Anota qué sientes, desde cuándo y qué situaciones lo empeoran. Puedes preguntar cómo es el proceso, cuánto dura y cómo se maneja la confidencialidad.</p></article>
+          <article class="card tip reveal d1"><b>5</b><h4>Está bien cambiar de profesional</h4><p>La confianza importa. Si no te sientes escuchado o escuchada, puedes buscar a otra persona: es parte normal del proceso.</p></article>
+          <article class="card tip alert reveal d2"><b>!</b><h4>Si hay riesgo inmediato</h4><p>Ante una crisis o riesgo para tu vida o la de alguien más, no esperes: llama al 911 o acude al servicio de urgencias más cercano, y avisa a una persona de confianza.</p></article>
+        </div>
+
+        <h3 class="apoyo-sub reveal">Guía para hablar en familia</h3>
+        <p class="apoyo-intro reveal">Cuando se minimiza lo que sienten las juventudes, el silencio crece. Estos pasos sirven tanto para quien quiere hablar como para quien quiere escuchar.</p>
+        <ol class="fam-steps">
+          <li class="card fam-step reveal"><h4>Elige el momento y el lugar</h4><p>Busca un espacio tranquilo, sin prisas ni pantallas. Puedes avisar antes: «Quiero platicar contigo de algo importante, ¿cuándo te queda bien?».</p></li>
+          <li class="card fam-step reveal d1"><h4>Empieza por lo que sientes</h4><p>Hablar desde tu experiencia reduce la defensa del otro.</p><p class="say">«Últimamente me he sentido ____ y me gustaría que me escucharas.»</p></li>
+          <li class="card fam-step reveal"><h4>Di qué necesitas</h4><p>A veces se necesita consejo; otras, solo ser escuchado. Dilo con claridad.</p><p class="say">«No necesito que lo resuelvas ahora; necesito que me escuches sin juzgar.»</p></li>
+          <li class="card fam-step reveal d1"><h4>Adultos: escuchen antes de responder</h4><p>Dejen que termine de hablar, pregunten en lugar de suponer y reconozcan lo que escuchan, aunque no lo entiendan del todo.</p></li>
+          <li class="card fam-step reveal"><h4>Si hablar cara a cara es difícil</h4><p>Puedes escribir una carta o un mensaje, o apoyarte en una persona adulta de confianza: un familiar, docente u orientador.</p></li>
+          <li class="card fam-step reveal d1"><h4>Acuerden pasos pequeños y vuelvan a hablar</h4><p>Una sola conversación rara vez lo resuelve todo. Pónganse de acuerdo en algo concreto y retomen el tema. Si hace falta, busquen acompañamiento profesional para toda la familia.</p></li>
+        </ol>
+
+        <h4 class="reveal" style="margin-top:36px;font-size:1.1rem">Frases que ayudan a romper el silencio</h4>
+        <div class="swap">
+          <div class="swap-row reveal"><div class="no"><small>En lugar de</small>«Son cosas de la edad.»</div><div class="yes"><small>Prueba con</small>«Cuéntame más, te estoy escuchando.»</div></div>
+          <div class="swap-row reveal"><div class="no"><small>En lugar de</small>«No tienes motivos para sentirte así.»</div><div class="yes"><small>Prueba con</small>«Debe ser difícil. ¿Qué necesitas de mí?»</div></div>
+          <div class="swap-row reveal"><div class="no"><small>En lugar de</small>«Eres de la generación de cristal.»</div><div class="yes"><small>Prueba con</small>«Gracias por confiar en mí para contármelo.»</div></div>
+          <div class="swap-row reveal"><div class="no"><small>En lugar de</small>«Cuando yo tenía tu edad, aguantábamos todo.»</div><div class="yes"><small>Prueba con</small>«¿Cómo lo estás viviendo tú?»</div></div>
+        </div>
+
+        <div class="remember reveal">
+          <div class="remember-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.6 5 6 5c2 0 3.4 1 4 2.2h4C14.600 6 16 5 18 5c3.400 0 5.100 3.600 3.600 6.900C19.500 16.400 12 21 12 21z"/></svg></div>
+          <h3>Recuerda, <em>no estás solo</em></h3>
+          <p>Lo que sientes es válido y merece ser escuchado. Hablar con una persona de confianza es el primer paso, y pedir ayuda no es debilidad: es una forma de cuidarte.</p>
+          <div class="remember-lines">
+            <div class="help"><small>Línea de la Vida · 24 h</small><b><a href="tel:8009112000">800 911 2000</a></b><p>Orientación gratuita y confidencial en salud mental y adicciones.</p></div>
+            <div class="help"><small>Emergencias</small><b><a href="tel:911">911</a></b><p>Ante una crisis o riesgo inmediato, llama o acude al servicio de urgencias más cercano.</p></div>
+          </div>
+        </div>
+        <p class="apoyo-note">Esta información es de carácter educativo y no sustituye la valoración de un profesional de la salud.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= PIE DE PÁGINA ================= -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h4>Adultocentrismo y salud mental juvenil</h4>
+          <p style="margin:0">Silencio emocional, estigma y relaciones intergeneracionales. Proyecto de investigación para la materia Tecnologías para la Generación del Conocimiento, Facultad de Ciencias Humanas, Universidad Autónoma de Baja California.</p>
+        </div>
+        <div>
+          <h4>Archivos del proyecto</h4>
+          <ul>
+            <li><a href="archivos/P1_Word_Lopez_Sebastian.docx" download>Documento (Word)</a></li>
+            <li><a href="archivos/P3_Presentaciones_Lopez_Sebastian.pptx" download>Presentación (PowerPoint)</a></li>
+            <li><a href="archivos/P2_Excel_Lopez_Sebastian.xlsx" download>Resultados (Excel)</a></li>
+            <li><a href="archivos/mapa_conceptual_Lopez_Sebastian.pptx" download>Mapa conceptual</a></li>
+            <li><a href="/referencias" rel="noopener" target="_blank">Bibliografía (Zotero)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Secciones</h4>
+          <ul>
+            <li><a href="#presentacion">Presentación</a></li>
+            <li><a href="#formulario">Formulario</a></li>
+            <li><a href="#mapa-interactivo">Mapa interactivo</a></li>
+            <li><a href="#juego">Juego</a></li>
+            <li><a href="#conclusiones">Conclusiones</a></li>
+            <li><a href="#apoyo">Apoyo y red familiar</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© Sebastián López Moreno · Grupo 407 · Diciembre de 2026</span>
+        <span>Elaborado con fines académicos · UABC</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button type="button" id="lbClose" aria-label="Cerrar">×</button>
+    <img src="" alt="" id="lbImg" />
+    <p id="lbCap"></p>
+  </div>
+
+  <script>
+/* =========================================================
+   Datos de la encuesta «Adolescentes ignorados por adultos»
+   Cada gráfica: título, pregunta y pares [etiqueta, respuestas].
+   Si cambias el total de respuestas, actualiza SURVEY_TOTAL.
+   ========================================================= */
+window.SURVEY_TOTAL = 24;
+
+window.SURVEY_DATA = [
+  {
+    title: "Comunicación con sus padres",
+    q: "¿Te sientes seguro hablando de salud mental con tus padres?",
+    data: [
+      ["Me es complicado, pero lo intento", 12],
+      ["No, no me siento seguro hablando de ese tema con ellos", 6],
+      ["Sí, me siento seguro hablando de este tema con ellos", 6]
+    ]
+  },
+  {
+    title: "¿Con quién hablaría?",
+    q: "Persona con quien se sentiría más cómodo hablando de un problema emocional.",
+    data: [
+      ["Profesionales en salud mental", 11],
+      ["Amigos", 10],
+      ["Madre / padre", 3]
+    ]
+  },
+  {
+    title: "Relación con sus padres",
+    q: "¿Cómo describes la relación con tus padres?",
+    data: [["Buena", 13], ["Muy buena", 6], ["Regular", 4], ["Mala", 1]]
+  },
+  {
+    title: "Conocimiento sobre salud mental",
+    q: "¿Cómo calificas tu conocimiento sobre salud mental?",
+    data: [["Regular", 12], ["Bueno", 8], ["Muy bueno", 3], ["Poco", 1]]
+  },
+  {
+    title: "Disposición de los adultos para escuchar",
+    q: "«Los adultos estarían dispuestos a escuchar sin juzgar».",
+    data: [
+      ["De acuerdo", 11],
+      ["Totalmente de acuerdo", 7],
+      ["Ni de acuerdo ni en desacuerdo", 6]
+    ]
+  },
+  {
+    title: "Importancia del cuidado de la salud mental",
+    q: "Escala del 1 (nada importante) al 5 (muy importante).",
+    data: [["5 · Muy importante", 24], ["4", 0], ["3", 0], ["1–2", 0]],
+    note: "El 100 % de los participantes eligió la puntuación máxima."
+  }
+];
+
+/* Gráficas de barras de la encuesta (usa js/data/survey.js) */
+(function () {
+  "use strict";
+
+  var chartsEl = document.getElementById("charts");
+  if (!chartsEl || !window.SURVEY_DATA) return;
+  var TOTAL = window.SURVEY_TOTAL;
+
+  window.SURVEY_DATA.forEach(function (c, i) {
+    var max = Math.max.apply(null, c.data.map(function (d) { return d[1]; }));
+    var html = '<article class="card chart reveal' + (i % 2 ? " d1" : "") + '"><h3>' + c.title + '</h3><p class="q">' + c.q + "</p>";
+    c.data.forEach(function (d) {
+      var pct = (d[1] / TOTAL) * 100;
+      var pctTxt = (Math.round(pct * 10) / 10).toString() + " %";
+      html += '<div class="bar' + (d[1] === max && max > 0 ? " top" : "") + '"><div class="bar-label"><span>' + d[0] +
+        "</span><span>" + d[1] + " · " + pctTxt + '</span></div><div class="bar-track"><div class="bar-fill" data-w="' + pct + '"></div></div></div>';
+    });
+    if (c.note) html += '<p class="chart-note">' + c.note + "</p>";
+    html += "</article>";
+    chartsEl.insertAdjacentHTML("beforeend", html);
+  });
+
+  var chartNote = document.createElement("p");
+  chartNote.className = "table-caption";
+  chartNote.style.gridColumn = "1 / -1";
+  chartNote.textContent = "Fuente: elaboración propia con base en las " + TOTAL + " respuestas de la encuesta «Adolescentes ignorados por adultos» (2026). En terracota, la respuesta más frecuente.";
+  chartsEl.appendChild(chartNote);
+})();
+
+/* Interacciones generales del sitio.
+   Debe cargarse DESPUÉS de charts.js (para animar las barras creadas). */
+(function () {
+  "use strict";
+
+  /* ---------- Navegación ---------- */
+  var nav = document.getElementById("nav");
+  var menuBtn = document.getElementById("menuBtn");
+  var navLinks = document.getElementById("navLinks");
+  var toTop = document.getElementById("toTop");
+
+  menuBtn.addEventListener("click", function () {
+    var open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  });
+  navLinks.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  function onScroll() {
+    var y = window.scrollY;
+    nav.classList.toggle("scrolled", y > 10);
+    toTop.classList.toggle("show", y > 700);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  // Resaltar la sección activa en el menú
+  var links = {};
+  navLinks.querySelectorAll("a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  var sectionObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && links[e.target.id]) {
+        Object.keys(links).forEach(function (k) { links[k].classList.remove("active"); });
+        links[e.target.id].classList.add("active");
+      }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("main section[id]").forEach(function (s) { sectionObserver.observe(s); });
+
+  /* ---------- Animaciones al hacer scroll ---------- */
+  var revealObserver = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("visible");
+      e.target.querySelectorAll(".bar-fill").forEach(function (b) { b.style.width = b.dataset.w + "%"; });
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach(function (el) { revealObserver.observe(el); });
+
+  /* ---------- Visor en línea de Office (solo cuando el sitio está publicado) ---------- */
+  var isPublished = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
+  document.querySelectorAll(".online-view").forEach(function (a) {
+    if (!isPublished) return; // en local se abre/descarga el archivo directamente
+    var abs = new URL(a.dataset.file, location.href).href;
+    a.href = "https://view.officeapps.live.com/op/view.aspx?src=" + encodeURIComponent(abs);
+  });
+
+  /* ---------- Galería con lightbox ---------- */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var lastFocus = null;
+
+  document.querySelectorAll(".g-item").forEach(function (item) {
+    item.addEventListener("click", function () {
+      lastFocus = item;
+      lbImg.src = item.dataset.full;
+      lbImg.alt = item.querySelector("img").alt;
+      lbCap.textContent = item.dataset.caption;
+      lb.classList.add("open");
+      document.getElementById("lbClose").focus();
+    });
+  });
+  function closeLb() { lb.classList.remove("open"); if (lastFocus) lastFocus.focus(); }
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+
+  /* ---------- Bibliografía: búsqueda y copiar ---------- */
+  var refs = Array.prototype.slice.call(document.querySelectorAll("#refs .ref"));
+  var refCount = document.getElementById("refCount");
+  var noResults = document.getElementById("noResults");
+
+  function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+
+  document.getElementById("refSearch").addEventListener("input", function (e) {
+    var q = norm(e.target.value.trim()), shown = 0;
+    refs.forEach(function (r) {
+      var ok = !q || norm(r.textContent).indexOf(q) !== -1;
+      r.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    refCount.textContent = shown + (shown === 1 ? " referencia" : " referencias");
+    noResults.style.display = shown ? "none" : "block";
+  });
+
+  refs.forEach(function (r) {
+    var btn = r.querySelector(".copy-btn");
+    btn.addEventListener("click", function () {
+      var clone = r.querySelector(".ref-text").cloneNode(true);
+      clone.querySelectorAll(".ref-tag, br").forEach(function (n) { n.remove(); });
+      var text = clone.textContent.replace(/\s+/g, " ").trim();
+      var done = function () {
+        btn.textContent = "¡Copiada!"; btn.classList.add("ok");
+        setTimeout(function () { btn.textContent = "Copiar"; btn.classList.remove("ok"); }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (err) {}
+        ta.remove();
+      }
+    });
+  });
+})();
+
+/* Mapa conceptual interactivo: clic para revelar + contador de progreso */
+(function () {
+  "use strict";
+  var items = Array.prototype.slice.call(document.querySelectorAll(".ccm-item"));
+  if (!items.length) return;
+  var countEl = document.getElementById("ccmCount");
+  var fillEl = document.getElementById("ccmFill");
+  var barEl = document.getElementById("ccmBar");
+  var doneEl = document.getElementById("ccmDone");
+  var resetBtn = document.getElementById("ccmReset");
+  var found = {};
+
+  function update() {
+    var n = Object.keys(found).length, total = items.length;
+    countEl.textContent = n + "/" + total + " descubiertos";
+    fillEl.style.width = (n / total * 100) + "%";
+    barEl.setAttribute("aria-valuenow", n);
+    doneEl.classList.toggle("show", n === total);
+  }
+
+  function setOpen(item, btn, open) {
+    item.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.querySelector(".ccm-hint").textContent = open ? "Presiona para ocultar" : "Presiona para revelar";
+  }
+
+  items.forEach(function (item, i) {
+    var btn = item.querySelector(".ccm-card");
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      setOpen(item, btn, open);
+      if (open && !found[i]) {
+        found[i] = true;
+        item.classList.add("seen");
+        update();
+      }
+    });
+  });
+
+  resetBtn.addEventListener("click", function () {
+    found = {};
+    items.forEach(function (item) {
+      item.classList.remove("seen");
+      setOpen(item, item.querySelector(".ccm-card"), false);
+    });
+    update();
+  });
+
+  update();
+})();
+  </script>
+</body>
+</html>
